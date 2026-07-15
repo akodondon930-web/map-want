@@ -1,0 +1,13 @@
+{
+  "name": "futari-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ふたりで行きたい場所を地図に登録して、行ったら写真を残せるサイト",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "@netlify/functions": "^2.8.1"
+  }
+}
