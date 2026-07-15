@@ -1,0 +1,256 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  color: #222;
+}
+
+.hidden { display: none !important; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 30, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.overlay-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  position: relative;
+}
+
+.overlay-card h1 {
+  font-size: 1.3rem;
+  margin: 0 0 8px;
+}
+.overlay-card h2 {
+  margin-top: 0;
+}
+.overlay-card p {
+  color: #666;
+  margin-top: 0;
+}
+
+.overlay-card input[type="text"],
+.overlay-card textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+.overlay-card label {
+  font-size: 0.85rem;
+  color: #555;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.overlay-card button {
+  background: #ff6b81;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+}
+.overlay-card button.secondary {
+  background: #eee;
+  color: #333;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+}
+.modal-actions button { width: auto; flex: 1; }
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: #999;
+  cursor: pointer;
+  width: auto;
+  padding: 0;
+}
+
+#app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#topbar {
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: #ff6b81;
+  color: #fff;
+}
+.brand { font-weight: 600; }
+.topbar-right { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+#change-name {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+#main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+#sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  background: #fafafa;
+  border-right: 1px solid #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #888;
+  padding: 10px 14px 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px;
+}
+.tab {
+  flex: 1;
+  border: none;
+  background: #eee;
+  padding: 6px 4px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: #555;
+}
+.tab.active {
+  background: #ff6b81;
+  color: #fff;
+}
+
+#pin-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 12px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.pin-item {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.pin-item:hover { border-color: #ff6b81; }
+.pin-item .pin-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pin-item .pin-meta {
+  font-size: 0.75rem;
+  color: #999;
+  margin-top: 2px;
+}
+.badge {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: #ffe1e6;
+  color: #d6336c;
+}
+.badge.visited {
+  background: #e3f6e9;
+  color: #2b8a3e;
+}
+
+#map {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-card { max-width: 480px; max-height: 85vh; overflow-y: auto; }
+
+.pin-detail h2 { margin-bottom: 4px; }
+.pin-detail .meta { color: #888; font-size: 0.85rem; margin-bottom: 14px; }
+.pin-detail .note { white-space: pre-wrap; margin-bottom: 14px; }
+
+.visited-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.visited-toggle button {
+  width: auto;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.photo-grid img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.upload-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.upload-row button { width: auto; padding: 8px 14px; font-size: 0.9rem; }
+.upload-row input[type="file"] { display: none; }
+
+.leaflet-popup-content { font-size: 0.9rem; }
+
+@media (max-width: 640px) {
+  #sidebar { position: absolute; z-index: 500; height: calc(100% - 56px); width: 78%; box-shadow: 2px 0 10px rgba(0,0,0,0.15); }
+}

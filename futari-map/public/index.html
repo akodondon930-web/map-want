@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ふたりの行きたい場所マップ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="name-gate" class="overlay">
+  <div class="overlay-card">
+    <h1>ふたりの行きたい場所マップ</h1>
+    <p>まずはあなたの名前を入力してね</p>
+    <input id="name-input" type="text" maxlength="20" placeholder="例: たろう" />
+    <button id="name-submit">はじめる</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header id="topbar">
+    <div class="topbar-left">
+      <span class="brand">🗺️ ふたりの行きたい場所マップ</span>
+    </div>
+    <div class="topbar-right">
+      <span id="whoami"></span>
+      <button id="change-name">名前を変更</button>
+    </div>
+  </header>
+
+  <div id="main">
+    <aside id="sidebar">
+      <div class="hint">地図をクリックして行きたい場所を登録しよう</div>
+      <div class="tabs">
+        <button class="tab active" data-filter="all">すべて</button>
+        <button class="tab" data-filter="want">行きたい</button>
+        <button class="tab" data-filter="visited">行った</button>
+      </div>
+      <ul id="pin-list"></ul>
+    </aside>
+    <div id="map"></div>
+  </div>
+</div>
+
+<div id="pin-modal" class="overlay hidden">
+  <div class="overlay-card modal-card">
+    <button class="close-btn" id="modal-close">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="add-modal" class="overlay hidden">
+  <div class="overlay-card">
+    <h2>行きたい場所を登録</h2>
+    <label>場所の名前</label>
+    <input id="add-title" type="text" maxlength="200" placeholder="例: 〇〇カフェ" />
+    <label>メモ（任意）</label>
+    <textarea id="add-note" maxlength="2000" rows="3" placeholder="気になるポイントなど"></textarea>
+    <div class="modal-actions">
+      <button id="add-cancel" class="secondary">キャンセル</button>
+      <button id="add-submit">登録する</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
